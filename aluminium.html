@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aluminium (Al) — Nguyên Tố Hóa Học Số 13</title>
+  <style>
+    :root {
+      --bg-dark: #070b12;
+      --bg-card: #0e1624;
+      --al-silver: #cbd5e1;
+      --al-blue: #38bdf8;
+      --al-cyan: #7dd3fc;
+      --al-glow: rgba(56, 189, 248, 0.35);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: rgba(148, 163, 184, 0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.65;
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 82% 85%, rgba(203, 213, 225, 0.10), transparent 45%);
+      transition: background-color 0.5s ease;
+    }
+
+    body.thermite-active {
+      background-image:
+        radial-gradient(circle at 50% 25%, rgba(251, 146, 60, 0.28), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.15), transparent 45%);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(7, 11, 18, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+
+    .brand span {
+      background: linear-gradient(135deg, #e2e8f0, #38bdf8);
+      color: #070b12;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 900;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.25s;
+    }
+
+    nav a:hover {
+      color: var(--al-cyan);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 64px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--al-cyan);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 18px;
+      background: linear-gradient(90deg, #ffffff, #cbd5e1, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid var(--al-blue);
+      background: rgba(56, 189, 248, 0.14);
+      color: #fff;
+      transition: all 0.25s ease;
+    }
+
+    .btn:hover {
+      background: var(--al-blue);
+      color: #070b12;
+      box-shadow: 0 0 22px var(--al-glow);
+    }
+
+    .btn-secondary {
+      border-color: var(--border-color);
+      background: var(--bg-card);
+      color: var(--al-silver);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--al-silver);
+      background: #1e293b;
+      color: #fff;
+      box-shadow: none;
+    }
+
+    /* Periodic Tile & Atom Box */
+    .visual-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .element-card {
+      width: 170px;
+      height: 190px;
+      background: linear-gradient(145deg, #162236, #0b121e);
+      border: 2px solid var(--al-blue);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 0 24px var(--al-glow);
+      transition: transform 0.3s ease;
+    }
+
+    .element-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .el-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--al-cyan);
+    }
+
+    .el-symbol {
+      font-size: 3.6rem;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1;
+      color: #fff;
+      text-shadow: 0 0 16px rgba(255, 255, 255, 0.35);
+    }
+
+    .el-bottom {
+      text-align: center;
+    }
+
+    .el-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #e2e8f0;
+    }
+
+    .el-config {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* SVG Bohr Model */
+    .atom-wrapper {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .orbit-1 {
+      transform-origin: 120px 120px;
+      animation: spin 6s linear infinite;
+    }
+    .orbit-2 {
+      transform-origin: 120px 120px;
+      animation: spin 11s linear infinite reverse;
+    }
+    .orbit-3 {
+      transform-origin: 120px 120px;
+      animation: spin 16s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .status-note {
+      font-size: 0.85rem;
+      color: var(--al-cyan);
+      text-align: center;
+      min-height: 22px;
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 22px;
+      padding-left: 14px;
+      border-left: 4px solid var(--al-blue);
+      color: #fff;
+    }
+
+    /* Grid Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+      margin-bottom: 56px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 24px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .card:hover {
+      border-color: var(--al-blue);
+      transform: translateY(-3px);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      color: var(--al-cyan);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Properties Table */
+    .table-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 56px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 15px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.96rem;
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--al-cyan);
+      font-weight: 700;
+      width: 38%;
+    }
+
+    tr:last-child th, tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Equations */
+    .eq-box {
+      background: #0b111c;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.02rem;
+      color: #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .eq-tag {
+      font-family: system-ui, sans-serif;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--al-cyan);
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand"><span>13</span> ALUMINIUM</div>
+    <nav>
+      <a href="#thong-so">Thông số</a>
+      <a href="#tinh-chat">Tính chất & Phản ứng</a>
+      <a href="#ung-dung">Ứng dụng</a>
+      <a href="#lich-su">Lịch sử</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="badge">KIM LOẠI NHÓM IIIA • CHU KỲ 3</div>
+        <h1>Aluminium (Nhôm)</h1>
+        <p>
+          Aluminium (ký hiệu <strong>Al</strong>, số hiệu nguyên tử <strong>13</strong>) là kim loại phổ biến nhất trong vỏ Trái Đất. Nhờ khối lượng nhẹ, dẫn điện tốt và lớp màng oxit <strong>Al₂O₃</strong> siêu bền tự bảo vệ, nhôm trở thành vật liệu không thể thiếu từ hàng không vũ trụ đến đời sống hằng ngày.
+        </p>
+        <div class="actions">
+          <button class="btn" onclick="togglePassivation()">Mô phỏng lớp màng Al₂O₃</button>
+          <button class="btn btn-secondary" onclick="triggerThermite()">Phản ứng nhiệt nhôm</button>
+        </div>
+      </div>
+
+      <div class="visual-panel">
+        <div class="element-card" id="elCard">
+          <div class="el-top">
+            <span>13</span>
+            <span>26,982</span>
+          </div>
+          <div class="el-symbol">Al</div>
+          <div class="el-bottom">
+            <div class="el-name">Aluminium</div>
+            <div class="el-config">[Ne] 3s² 3p¹ (2 - 8 - 3)</div>
+          </div>
+        </div>
+
+        <div class="atom-wrapper">
+          <svg width="240" height="240" viewBox="0 0 240 240">
+            <!-- Protective Oxide Aura (Hidden by default) -->
+            <circle id="oxideShield" cx="120" cy="120" r="112" fill="none" stroke="#38bdf8" stroke-width="0" stroke-dasharray="6 4" opacity="0.85" />
+
+            <!-- Orbits -->
+            <circle cx="120" cy="120" r="38" fill="none" stroke="rgba(148,163,184,0.3)" stroke-width="1.2" />
+            <circle cx="120" cy="120" r="68" fill="none" stroke="rgba(148,163,184,0.3)" stroke-width="1.2" />
+            <circle cx="120" cy="120" r="98" fill="none" stroke="rgba(56,189,248,0.45)" stroke-width="1.4" />
+
+            <!-- Nucleus -->
+            <circle cx="120" cy="120" r="18" fill="url(#nucGrad)" />
+            <text x="120" y="125" text-anchor="middle" fill="#070b12" font-size="11" font-weight="800">13p+</text>
+
+            <defs>
+              <radialGradient id="nucGrad">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#38bdf8" />
+              </radialGradient>
+            </defs>
+
+            <!-- Shell 1: 2 electrons -->
+            <g class="orbit-1">
+              <circle cx="120" cy="82" r="4.5" fill="#e2e8f0" />
+              <circle cx="120" cy="158" r="4.5" fill="#e2e8f0" />
+            </g>
+
+            <!-- Shell 2: 8 electrons -->
+            <g class="orbit-2">
+              <circle cx="120" cy="52" r="4.2" fill="#94a3b8" />
+              <circle cx="168" cy="72" r="4.2" fill="#94a3b8" />
+              <circle cx="188" cy="120" r="4.2" fill="#94a3b8" />
+              <circle cx="168" cy="168" r="4.2" fill="#94a3b8" />
+              <circle cx="120" cy="188" r="4.2" fill="#94a3b8" />
+              <circle cx="72" cy="168" r="4.2" fill="#94a3b8" />
+              <circle cx="52" cy="120" r="4.2" fill="#94a3b8" />
+              <circle cx="72" cy="72" r="4.2" fill="#94a3b8" />
+            </g>
+
+            <!-- Shell 3: 3 valence electrons -->
+            <g class="orbit-3">
+              <circle cx="120" cy="22" r="5.5" fill="#38bdf8" />
+              <circle cx="205" cy="169" r="5.5" fill="#38bdf8" />
+              <circle cx="35" cy="169" r="5.5" fill="#38bdf8" />
+            </g>
+          </svg>
+        </div>
+        <div class="status-note" id="statusText">Cấu hình electron: 2 – 8 – 3 (3 electron hóa trị)</div>
+      </div>
+    </section>
+
+    <!-- Properties Table -->
+    <section id="thong-so">
+      <h2 class="section-title">Thông Số Vật Lý & Hóa Học Cơ Bản</h2>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>Tên & Ký hiệu hóa học</th>
+            <td>Aluminium (Nhôm) — <strong>Al</strong></td>
+          </tr>
+          <tr>
+            <th>Số hiệu nguyên tử (Z)</th>
+            <td>13 (13 proton, 13 electron)</td>
+          </tr>
+          <tr>
+            <th>Nguyên tử khối chuẩn</th>
+            <td>26,982 u</td>
+          </tr>
+          <tr>
+            <th>Vị trí trong bảng tuần hoàn</th>
+            <td>Ô số 13, Chu kỳ 3, Nhóm IIIA (Nhóm Bo)</td>
+          </tr>
+          <tr>
+            <th>Khối lượng riêng (ở 20 °C)</th>
+            <td>2,70 g/cm³ (Kim loại nhẹ, chỉ bằng ~1/3 sắt)</td>
+          </tr>
+          <tr>
+            <th>Nhiệt độ nóng chảy / Nhiệt độ sôi</th>
+            <td>660,3 °C / 2.470 °C</td>
+          </tr>
+          <tr>
+            <th>Độ âm điện (Pauling) & Số oxi hóa</th>
+            <td>1,61 • Số oxi hóa đặc trưng: <strong>+3</strong></td>
+          </tr>
+          <tr>
+            <th>Quặng tự nhiên chủ yếu</th>
+            <td>Quặng Bauxite (Al₂O₃·nH₂O), Criolit (Na₃AlF₆)</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- Chemical Properties & Reactions -->
+    <section id="tinh-chat" style="margin-bottom: 56px;">
+      <h2 class="section-title">Tính Chất Hóa Học & Phản Ứng Tiêu Biểu</h2>
+      <p style="color: var(--text-muted); margin-bottom: 20px;">
+        Nhôm là kim loại có tính khử mạnh, dễ nhường 3 electron lớp ngoài cùng tạo ion <strong>Al³⁺</strong>. Trong không khí, nhôm được bảo vệ bởi lớp màng oxit <strong>Al₂O₃</strong> mỏng, mịn và bền chắc.
+      </p>
+
+      <div class="eq-box">
+        <span>4Al + 3O₂ → 2Al₂O₃</span>
+        <span class="eq-tag">Tạo màng oxit bảo vệ</span>
+      </div>
+      <div class="eq-box">
+        <span>2Al + 6HCl → 2AlCl₃ + 3H₂↑</span>
+        <span class="eq-tag">Tác dụng với dung dịch axit</span>
+      </div>
+      <div class="eq-box">
+        <span>2Al + 2NaOH + 2H₂O → 2NaAlO₂ + 3H₂↑</span>
+        <span class="eq-tag">Tan trong dung dịch kiềm</span>
+      </div>
+      <div class="eq-box">
+        <span>2Al + Fe₂O₃ → Al₂O₃ + 2Fe  (t°)</span>
+        <span class="eq-tag">Phản ứng nhiệt nhôm (hàn đường ray)</span>
+      </div>
+    </section>
+
+    <!-- Applications -->
+    <section id="ung-dung">
+      <h2 class="section-title">Ứng Dụng Thực Tiễn Nổi Bật</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Hàng Không & Giao Thông</h3>
+          <p>Hợp kim nhôm (như Đura) siêu nhẹ nhưng chịu lực cao, dùng chế tạo thân vỏ máy bay, tàu vũ trụ, ô tô điện và tàu cao tốc giúp tiết kiệm nhiên liệu.</p>
+        </div>
+        <div class="card">
+          <h3>Truyền Tải Điện Năng</h3>
+          <p>Độ dẫn điện bằng khoảng 60% đồng nhưng nhẹ hơn nhiều, nên dây cáp nhôm lõi thép được sử dụng rộng rãi cho đường dây tải điện cao thế.</p>
+        </div>
+        <div class="card">
+          <h3>Xây Dựng & Bao Bì Thực Phẩm</h3>
+          <p>Không độc hại, chống ăn mòn và phản xạ nhiệt tốt; ứng dụng làm khung cửa kính, giấy bạc bọc thực phẩm, lon nước giải khát dễ tái chế 100%.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- History -->
+    <section id="lich-su">
+      <h2 class="section-title">Lịch Sử Khám Phá & Sản Xuất</h2>
+      <div class="card">
+        <p>
+          Năm <strong>1825</strong>, nhà vật lý người Đan Mạch <strong>Hans Christian Ørsted</strong> lần đầu tiên điều chế được mẫu nhôm kim loại không tinh khiết. Đến năm <strong>1886</strong>, <strong>Charles Martin Hall</strong> (Mỹ) và <strong>Paul Héroult</strong> (Pháp) độc lập phát minh ra quy trình điện phân nóng chảy <strong>Al₂O₃</strong> hòa tan trong criolit (quy trình Hall–Héroult), biến nhôm từ kim loại đắt hơn vàng thành vật liệu công nghiệp phổ biến toàn cầu.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Trang thông tin nguyên tố hóa học Aluminium (Al, Z = 13) • Chu kỳ 3
+  </footer>
+
+  <script>
+    let shielded = false;
+
+    function togglePassivation() {
+      shielded = !shielded;
+      const shield = document.getElementById('oxideShield');
+      const status = document.getElementById('statusText');
+      if (shielded) {
+        shield.setAttribute('stroke-width', '4');
+        status.textContent = 'Đã kích hoạt lớp màng Al₂O₃ siêu bền chống ăn mòn!';
+        status.style.color = '#7dd3fc';
+      } else {
+        shield.setAttribute('stroke-width', '0');
+        status.textContent = 'Cấu hình electron: 2 – 8 – 3 (3 electron hóa trị)';
+        status.style.color = '#38bdf8';
+      }
+    }
+
+    function triggerThermite() {
+      const body = document.body;
+      const status = document.getElementById('statusText');
+      const card = document.getElementById('elCard');
+
+      body.classList.add('thermite-active');
+      card.style.borderColor = '#fb923c';
+      card.style.boxShadow = '0 0 32px rgba(251, 146, 60, 0.75)';
+      status.textContent = 'Phản ứng nhiệt nhôm tỏa nhiệt > 2.500 °C: 2Al + Fe₂O₃ → Al₂O₃ + 2Fe!';
+      status.style.color = '#fdba74';
+
+      setTimeout(() => {
+        body.classList.remove('thermite-active');
+        card.style.borderColor = '#38bdf8';
+        card.style.boxShadow = '0 0 24px rgba(56, 189, 248, 0.35)';
+        status.textContent = shielded
+          ? 'Đã kích hoạt lớp màng Al₂O₃ siêu bền chống ăn mòn!'
+          : 'Cấu hình electron: 2 – 8 – 3 (3 electron hóa trị)';
+        status.style.color = '#38bdf8';
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
